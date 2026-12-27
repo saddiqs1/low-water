@@ -1,0 +1,52 @@
+#lobby .primary{background:linear-gradient(115deg,#ecc68d,#d8a76e);border:1px solid #ffe4aa88;box-shadow:inset 0 0 12px #84431f33,0 4px 12px #050c0d55}
+#lobby .primary:hover{background:#ffe0ad}
+#lobby button,#lobby input,header .buttons button{border-radius:5px;border-color:#e4ce9d66}
+#lobby button:not(.primary),#lobby input,header .buttons button{background:#152625aa;color:#f6e6c9}
+#lobby button:not(.primary):hover,header .buttons button:hover{background:#405351}
+#settings{
+ --ink:#efdbb4;--brass:#c69b63;
+ width:min(555px,94vw);max-height:96dvh;padding:20px 30px 19px;
+ color:var(--ink);border:3px ridge #96754d;border-radius:20px;
+ background:
+ radial-gradient(circle at 13px 13px,#39291b 1px,#b49766 2px,#423328 4px,transparent 5px) 0 0/100% 100%,
+ radial-gradient(circle at calc(100% - 13px) 13px,#39291b 1px,#b49766 2px,#423328 4px,transparent 5px),
+ linear-gradient(90deg,#311e12,#935b36 1%,#562f1b 2.3%,transparent 2.5% 97.5%,#4e2b16 97.6%,#915935 99%,#372217),
+ repeating-linear-gradient(177deg,#ddffef04 0 1px,transparent 1px 3px),
+ linear-gradient(130deg,#435554,#213436 57%,#182829);
+ box-shadow:inset 0 3px 4px #fff4, inset 0 -7px 8px #0007,0 6px #231c15,0 20px 60px #000b;
+ scrollbar-width:thin;scrollbar-color:#a6875b #213234
+}
+#settings::backdrop{background:#06101180;backdrop-filter:blur(4px)}
+#settings form,.radioFoot,.receiver{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0}
+#settings h2{font:italic 30px Georgia,serif;text-shadow:1px 2px 1px #121d1d;letter-spacing:-.04em}
+#settings small,.radioFoot span,.pilot{font:11px Mono,monospace;letter-spacing:.13em;text-transform:uppercase}
+#settings button{padding:7px 12px;background:linear-gradient(#49534b,#293532);font:12px Mono;color:#f2deb7;border:1px solid #93866c;border-radius:4px;box-shadow:0 3px 1px #0b1616}
+#settings button:hover{background:#57665a}
+#settings button:active{transform:translateY(2px)}
+.receiver{margin:14px 0;height:65px}
+.grille{height:100%;flex:1;border-radius:6px;background:radial-gradient(circle,#0c1717 2px,#63706a 2.6px,transparent 3px) 0 0/7px 7px;box-shadow:inset 0 2px 5px #0009}
+.dial{position:relative;flex:2.1;text-align:center;height:100%;overflow:hidden;border:3px solid #192324;border-radius:6px;background:linear-gradient(#ba8952,#ffe4a4 55%,#d9a563);box-shadow:inset 0 3px 10px #4d291bcc,0 1px 1px #ffe3af77}
+.dial div{font:clamp(9px,2.1vw,13px) Mono;white-space:nowrap;color:#452f21;margin:7px auto;width:90%}
+.dial:before,.dial:after{content:'';position:absolute;inset:auto 5% 9px;height:10px;background:repeating-linear-gradient(90deg,#654126 0 1px,transparent 1px 2.5%)}
+.dial:after{height:17px;background:repeating-linear-gradient(90deg,#654126 0 1px,transparent 1px 12.5%)}
+.dial i{position:absolute;left:var(--needle);inset-block:0;width:2px;background:#9a331f;box-shadow:2px 0 2px #41201266;z-index:1}
+.pilot{text-align:center}
+.pilot:before{content:'';display:block;margin:0 auto 9px;width:13px;height:13px;border-radius:50%;background:radial-gradient(at 38% 30%,#fff7b4,#ed9437 46%,#782c14);box-shadow:0 0 0 3px #132121,0 0 13px #ffac44}
+.faders{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:0 18px;background:#0d1e2080;border-radius:6px;padding:8px 15px;border:1px solid #a99a755c;box-shadow:inset 0 2px 7px #0005}
+#settings .faders label{font:16px Georgia,serif;display:flex;align-items:center;gap:5px;border:0;padding:0}
+#settings output{font:12px Mono;color:#ffce86;margin-left:auto}
+#settings .faders input{appearance:none;height:40px;min-width:0;margin:0;padding:0;border:none;background:linear-gradient(#070e0e,#1b2523 72%,#a89972) center/100% 6px no-repeat,repeating-linear-gradient(90deg,#b8ab827a 0 1px,transparent 1px 5%) center/94% 17px no-repeat}
+#settings input::-webkit-slider-thumb{appearance:none;width:19px;height:28px;border-radius:3px;background:linear-gradient(90deg,#86613f,#e1c39a 25% 44%,#58351b 45% 54%,#e1c39a 55% 75%,#856348);box-shadow:0 3px 4px #000b,inset 0 2px #fff6}
+#settings input::-moz-range-thumb{width:18px;height:26px;background:#dfbf8f}
+.radioFoot{margin-top:14px}
+@media(max-width:530px){
+ #settings{padding:17px 20px}
+ #settings small,.grille,.radioFoot span{display:none}
+ .faders{grid-template-columns:1fr;padding:9px 12px}
+ #settings .faders input{height:30px}
+ .radioFoot{justify-content:end}
+}
+@media(prefers-reduced-motion:no-preference){
+ #settings[open]{animation:liftRadio .38s cubic-bezier(.2,.76,.28,1);transform-origin:50% 100%}
+ @keyframes liftRadio{from{transform:perspective(800px) translateY(65vh) rotateX(25deg) rotate(-6deg)}}
+}
